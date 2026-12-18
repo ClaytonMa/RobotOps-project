@@ -1,0 +1,52 @@
+{
+  "robot": {
+    "model": "RB-2 Strider",
+    "description": "Fictional 12-DoF research biped used for the RobotOps AI demo. Six instrumented leg actuators (hip pitch, knee, ankle pitch per side), one torso IMU, one 48 V battery pack.",
+    "manual": "RB-2 Service Manual rev C"
+  },
+  "component_types": {
+    "actuator": {
+      "part": "SA-40 series-elastic actuator",
+      "limits": {
+        "motor_temp_c": {"warn": 70, "max": 85, "unit": "degC"},
+        "current_a": {"warn": 18, "max": 30, "unit": "A"},
+        "tracking_err_rad": {"warn": 0.05, "max": 0.15, "unit": "rad"}
+      },
+      "trend_signals": ["motor_temp_c", "current_a", "tracking_err_rad"]
+    },
+    "imu": {
+      "part": "IM-9 9-axis IMU",
+      "limits": {
+        "pitch_deg": {"abs_warn": 12, "abs_max": 25, "unit": "deg"},
+        "roll_deg": {"abs_warn": 10, "abs_max": 20, "unit": "deg"},
+        "gyro_bias_dps": {"abs_warn": 0.5, "abs_max": 2.0, "unit": "deg/s"}
+      },
+      "trend_signals": ["gyro_bias_dps"]
+    },
+    "power": {
+      "part": "BP-48 lithium battery pack + power distribution board",
+      "limits": {
+        "bus_voltage_v": {"min_warn": 44.0, "min": 40.0, "unit": "V"},
+        "pack_current_a": {"warn": 60, "max": 90, "unit": "A"},
+        "battery_temp_c": {"warn": 50, "max": 60, "unit": "degC"},
+        "soc_pct": {"min_warn": 15, "min": 5, "unit": "%"}
+      },
+      "trend_signals": ["battery_temp_c"]
+    }
+  },
+  "components": {
+    "left_hip": "actuator",
+    "left_knee": "actuator",
+    "left_ankle": "actuator",
+    "right_hip": "actuator",
+    "right_knee": "actuator",
+    "right_ankle": "actuator",
+    "imu": "imu",
+    "battery": "power"
+  },
+  "sibling_pairs": [
+    ["left_hip", "right_hip"],
+    ["left_knee", "right_knee"],
+    ["left_ankle", "right_ankle"]
+  ]
+}

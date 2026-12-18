@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  html, body { margin: 0; background: #191919; font-family: system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+  .cap { height: 72px; display: flex; align-items: center; gap: 16px; padding: 0 28px; color: #efefef; }
+  .step { background: #257de0; color: #fff; border-radius: 6px; padding: 4px 10px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .txt { font-size: 21px; font-weight: 600; white-space: nowrap; }
+  .sub { margin-left: auto; color: #9c9c9c; font-size: 15px; font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
+</style></head>
+<body><div class="cap"><span class="step" id="step"></span><span class="txt" id="txt"></span><span class="sub" id="sub"></span></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  for (const k of ["step", "txt", "sub"]) document.getElementById(k).textContent = q.get(k) || "";
+  if (!q.get("step")) document.getElementById("step").style.display = "none";
+</script></body></html>
